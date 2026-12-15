@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ONE桌遊｜選店訂包廂</title>
-<meta property="og:title" content="ONE桌遊｜選店訂包廂">
+<title>桃園闆娘｜選店訂包廂</title>
+<meta property="og:title" content="桃園闆娘｜選店訂包廂">
 <meta property="og:description" content="24 小時自助包廂。選一間店，看現況、預約、付款、開門，一支手機完成。">
 <meta property="og:image" content="https://93boardgame.github.io/one/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,10 +47,10 @@ header p{font-size:16px;font-weight:500;margin:8px auto 0;}
 </style>
 <header>
   <a class="btn help" href="https://lin.ee/xjGrZau" target="_blank" rel="noopener">LINE 客服</a>
-  <div class="mark"><img src="logo.svg" alt="ONE桌遊" width="104" height="104"></div>
+  <div class="mark"><img src="logo.svg" alt="桃園闆娘" width="104" height="104"></div>
   <div class="in">
-    <h1>選一間店，馬上訂</h1>
-    <p>24 小時自助包廂，一支手機完成</p>
+    <h1>桃園闆娘</h1>
+    <p>選一間店，馬上訂。24 小時自助包廂</p>
     <div class="sign" id="sign"><div aria-live="polite"><b id="signT">先登入會員</b><small id="signP">登入完回來這頁選店</small></div><a class="btn" id="signB" href="https://one.onegame.tw/#/pages/login/index" target="_blank" rel="noopener">登入／註冊</a></div>
   </div>
 </header>
@@ -154,7 +154,7 @@ footer :focus-visible{outline-color:var(--black)}
   <p>有問題，直接問我們</p>
   <nav>
     <a class="btn" href="https://lin.ee/xjGrZau" target="_blank" rel="noopener">官方 LINE</a>
-    <a class="btn" href="https://www.instagram.com/oneboardgame_ty/" target="_blank" rel="noopener">IG @Oneboardgame_ty</a>
+    <a class="btn" href="https://www.instagram.com/oneboardgame_ty/" target="_blank" rel="noopener">Instagram</a>
   </nav>
 </div></footer>
 
@@ -178,7 +178,7 @@ footer :focus-visible{outline-color:var(--black)}
 </style>
 <dialog id="gate" aria-labelledby="gateT"><div>
   <h2 id="gateT"></h2><p id="gateP"></p>
-  <div class="tip" id="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span><b id="tipT">登入完，按「上一頁」回來</b><small id="tipP"></small></span></div>
+  <div class="tip" id="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span><b id="tipT">登入完按「上一頁」回來</b><small id="tipP"></small></span></div>
   <a class="btn" id="go1" target="_blank" rel="noopener"></a>
   <a class="btn" id="go2" target="_blank" rel="noopener"></a>
   <button id="shut" type="button" aria-label="關閉">×</button>
@@ -213,12 +213,12 @@ const HINT=framed?'登入完回來這頁選店':'登入完按上一頁回來';
 const gate=$('gate');let cur=null;
 /* 登入前的大提示：ONE GAME 登入完停在它的首頁，要客人自己按上一頁回來 */
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), droid=/Android/.test(navigator.userAgent);
-$('tipT').textContent=framed?'登入完，回到這個分頁':'登入完，按「上一頁」回來';
+$('tipT').textContent=framed?'登入完，回到這個分頁':'登入完按「上一頁」回來';
 $('tipP').textContent=(framed?'':ios?'按瀏覽器的 ‹，或從螢幕最左邊往右滑。':droid?'按手機的返回鍵。':'按瀏覽器的返回鍵。')+'新註冊的要多按一次。';
 function remind(){
   cur=null;gate.dataset.back='';
   $('gateT').textContent='登入前先看一下';
-  $('gateP').textContent='登入完會停在 ONE GAME 首頁，不會自動回來。';
+  $('gateP').textContent='登入完會停在預約系統首頁，不會自動回來。';
   $('tip').hidden=false;$('go2').hidden=true;
   $('go1').textContent='知道了，去登入';$('go1').href=LOGIN;$('go1').target=tab;
   if(!gate.open)gate.showModal();
@@ -226,7 +226,7 @@ function remind(){
 function ask(s,back){
   cur=s;$('tip').hidden=back;$('go2').hidden=false;
   $('gateT').textContent=back?'登入好了嗎？':'要訂包廂，先登入會員';
-  $('gateP').textContent=back?`點下面就會進到${s.name}，直接選包廂。`:`登入完會停在 ONE GAME 首頁。回來這裡，再帶你進${s.name}。`;
+  $('gateP').textContent=back?`點下面就會進到${s.name}，直接選包廂。`:`登入完會停在預約系統首頁。回來這裡，再帶你進${s.name}。`;
   $('go1').textContent=back?`進${s.name}`:'知道了，去登入';
   $('go1').href=back?book(s):LOGIN;$('go1').target=back?'_blank':tab;
   $('go2').textContent=back?'還沒，再去登入':'登入過了，直接進店';
