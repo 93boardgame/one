@@ -161,16 +161,24 @@ footer :focus-visible{outline-color:var(--black)}
 <style>
 #gate{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0}
 #gate::backdrop{background:#14110fb3}
-#gate div{padding:26px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px}
+#gate>div{padding:26px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px}
 #gate h2{padding-right:48px}
 #gate p{color:var(--soft)}
 #gate .btn{min-height:56px;font-size:18px;width:100%}
+.tip{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px}
+.tip[hidden],#go2[hidden]{display:none}
+.tip svg{flex:none;width:64px;height:64px;padding:16px;border-radius:50%;background:var(--black);color:#fff}
+.tip path{animation:nudge 1.2s ease-in-out infinite alternate}
+@keyframes nudge{from{transform:translateX(2px)}to{transform:translateX(-3px)}}
+.tip b{display:block;font-size:20px;font-weight:900;line-height:1.35}
+.tip small{display:block;font-size:15px;line-height:1.5;color:var(--soft);margin-top:2px}
 #go1{background:var(--hot);color:var(--black);margin-top:6px}#go2{background:var(--card)}
 #shut{position:absolute;top:16px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font:700 22px/1 sans-serif;cursor:pointer}
 @media(min-width:600px){#gate{margin:auto;border-radius:24px}}
 </style>
 <dialog id="gate" aria-labelledby="gateT"><div>
   <h2 id="gateT"></h2><p id="gateP"></p>
+  <div class="tip" id="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span><b id="tipT">登入完，按「上一頁」回來</b><small id="tipP"></small></span></div>
   <a class="btn" id="go1" target="_blank" rel="noopener"></a>
   <a class="btn" id="go2" target="_blank" rel="noopener"></a>
   <button id="shut" type="button" aria-label="關閉">×</button>
@@ -187,7 +195,7 @@ const SHOPS=[
  {id:113,name:'觀音草漯店', area:'觀音區六合街157號',   map:'桃園市觀音區六合街157號', img:'20241106/59911d739260f4b75b97e49ad140aaed.jpg', open:true, park:'門口可停汽車和機車。'}
 ];
 /* ================================== */
-const book=s=>'https://one.onegame.tw/#/pages/shop_details/shop_details?id='+s.id;
+const book=s=>'https://one.onegame.tw/#/pages/shopDetails/index?id='+s.id;
 const $=id=>document.getElementById(id);
 const arrow='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>';
 $('shops').innerHTML=SHOPS.map(s=>`<a class="shop" data-id="${s.id}" ${s.open?`href="${book(s)}" target="_blank" rel="noopener"`:''}><img src="https://oss.mastergame.tw/uploads/${s.img}?x-oss-process=image/resize,l_760/quality,q_75" alt="${s.name}的包廂" width="760" height="570" onerror="this.style.visibility='hidden'"><div><h3>${s.name}</h3><span class="where">${s.area}</span><span class="now" id="now${s.id}"><span>${s.open?'看包廂・預約':'暫停營業'}</span>${s.open?arrow:''}</span></div></a>`).join('');
@@ -203,11 +211,23 @@ const mem={get(k){try{return localStorage.getItem(k)}catch(e){return this[k]||nu
 const framed=window.top!==window, tab=framed?'_blank':'_self';
 const HINT=framed?'登入完回來這頁選店':'登入完按上一頁回來';
 const gate=$('gate');let cur=null;
+/* 登入前的大提示：ONE GAME 登入完停在它的首頁，要客人自己按上一頁回來 */
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), droid=/Android/.test(navigator.userAgent);
+$('tipT').textContent=framed?'登入完，回到這個分頁':'登入完，按「上一頁」回來';
+$('tipP').textContent=(framed?'':ios?'按瀏覽器的 ‹，或從螢幕最左邊往右滑。':droid?'按手機的返回鍵。':'按瀏覽器的返回鍵。')+'新註冊的要多按一次。';
+function remind(){
+  cur=null;gate.dataset.back='';
+  $('gateT').textContent='登入前先看一下';
+  $('gateP').textContent='登入完會停在 ONE GAME 首頁，不會自動回來。';
+  $('tip').hidden=false;$('go2').hidden=true;
+  $('go1').textContent='知道了，去登入';$('go1').href=LOGIN;$('go1').target=tab;
+  if(!gate.open)gate.showModal();
+}
 function ask(s,back){
-  cur=s;
+  cur=s;$('tip').hidden=back;$('go2').hidden=false;
   $('gateT').textContent=back?'登入好了嗎？':'要訂包廂，先登入會員';
-  $('gateP').textContent=back?`點下面就會進到${s.name}，直接選包廂。`:framed?`登入完會停在 ONE GAME 首頁。回到這一頁，我們再帶你進${s.name}。`:`登入完會停在 ONE GAME 首頁，按「上一頁」就會回到這裡，再帶你進${s.name}。`;
-  $('go1').textContent=back?`進${s.name}`:'登入／註冊會員';
+  $('gateP').textContent=back?`點下面就會進到${s.name}，直接選包廂。`:`登入完會停在 ONE GAME 首頁。回來這裡，再帶你進${s.name}。`;
+  $('go1').textContent=back?`進${s.name}`:'知道了，去登入';
   $('go1').href=back?book(s):LOGIN;$('go1').target=back?'_blank':tab;
   $('go2').textContent=back?'還沒，再去登入':'登入過了，直接進店';
   $('go2').href=back?LOGIN:book(s);$('go2').target=back?tab:'_blank';
@@ -215,7 +235,7 @@ function ask(s,back){
   if(!gate.open)gate.showModal();
 }
 const entered=()=>{mem.set('one_ok','1');mem.set('one_wait',null);setTimeout(()=>{gate.close();sign()},300)};
-const toLogin=()=>{mem.set('one_wait',String(cur.id))};
+const toLogin=()=>{if(cur)mem.set('one_wait',String(cur.id));else entered()};
 $('go1').addEventListener('click',()=>gate.dataset.back?entered():toLogin());
 $('go2').addEventListener('click',()=>gate.dataset.back?toLogin():entered());
 $('shut').addEventListener('click',()=>{mem.set('one_wait',null);gate.close()});
@@ -233,9 +253,9 @@ function sign(){
   $('signP').textContent=ok?'沒登入成功可以再試':HINT;
   $('signB').target=tab;$('signB').textContent=ok?'重新登入':'登入／註冊';
 }
-$('signB').addEventListener('click',()=>{mem.set('one_ok','1');mem.set('one_wait',null);setTimeout(sign,400)});
+$('signB').addEventListener('click',e=>{e.preventDefault();remind()});
 sign();
-function welcome(){sign();const w=mem.get('one_wait'),s=w&&SHOPS.find(x=>String(x.id)===w&&x.open);if(GATE&&s)ask(s,true)}
+function welcome(){sign();const w=mem.get('one_wait'),s=w&&SHOPS.find(x=>String(x.id)===w&&x.open);if(GATE&&s)ask(s,true);else if(gate.open&&mem.get('one_ok'))gate.close()}
 welcome();
 addEventListener('pageshow',e=>{if(e.persisted)welcome()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)welcome()});
