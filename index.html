@@ -37,12 +37,6 @@ header :focus-visible{outline-color:var(--black)}
 .mark::before,.mark::after{content:"";position:absolute;top:57%;height:2px;width:calc(50% - 52px);background:var(--black)}
 .mark::before{left:0}.mark::after{right:0}
 h1{font-size:clamp(32px,9vw,48px);font-weight:900;line-height:1.15;margin-top:10px}
-.sign{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--black);color:#fff;border-radius:18px;padding:12px 12px 12px 18px;margin:16px auto 0;max-width:520px;text-align:left}
-.sign b{display:block;font-size:18px;font-weight:900;line-height:1.35}
-.sign small{display:block;font-size:14px;line-height:1.4;color:#d2c9c1}
-.sign .btn{flex:none;background:var(--hot);color:var(--black)}
-.sign.done .btn{background:#fff2;color:#fff;font-size:15px;padding-inline:16px}
-.sign :focus-visible{outline-color:#fff}
 header p{font-size:16px;font-weight:500;margin:8px auto 0;}
 </style>
 <header>
@@ -51,7 +45,6 @@ header p{font-size:16px;font-weight:500;margin:8px auto 0;}
   <div class="in">
     <h1>桃園闆娘</h1>
     <p>選一間店，馬上訂。24 小時自助包廂</p>
-    <div class="sign" id="sign"><div aria-live="polite"><b id="signT">先登入會員</b><small id="signP">登入完回來這頁選店</small></div><a class="btn" id="signB" href="https://one.onegame.tw/#/pages/login/index" target="_blank" rel="noopener">登入／註冊</a></div>
   </div>
 </header>
 
@@ -73,7 +66,7 @@ header p{font-size:16px;font-weight:500;margin:8px auto 0;}
 <main>
 <section class="in" aria-label="選擇分店">
   <div class="shops" id="shops"></div>
-  <p class="note" id="note">點店家就會開啟該店的預約頁</p>
+  <p class="note" id="note">點店家，直接看包廂和預約</p>
 </section>
 
 <style>
@@ -97,7 +90,8 @@ header p{font-size:16px;font-weight:500;margin:8px auto 0;}
     </div>
   </div>
   <ol class="steps">
-    <li><b>選包廂</b><span>看哪一間空著，挑想要的時段</span></li>
+    <li><b>選包廂</b><span>點店家，看哪一間空著，挑想要的時段</span></li>
+    <li><b>登入會員</b><span>登入或註冊完，會回到你選的店</span></li>
     <li><b>線上付款</b><span>LINE Pay、Apple Pay 都可以</span></li>
     <li><b>到店開門</b><span>用手機開包廂，不用等櫃台</span></li>
   </ol>
@@ -158,32 +152,6 @@ footer :focus-visible{outline-color:var(--black)}
   </nav>
 </div></footer>
 
-<style>
-#gate{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0}
-#gate::backdrop{background:#14110fb3}
-#gate>div{padding:26px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px}
-#gate h2{padding-right:48px}
-#gate p{color:var(--soft)}
-#gate .btn{min-height:56px;font-size:18px;width:100%}
-.tip{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px}
-.tip[hidden],#go2[hidden]{display:none}
-.tip svg{flex:none;width:64px;height:64px;padding:16px;border-radius:50%;background:var(--black);color:#fff}
-.tip path{animation:nudge 1.2s ease-in-out infinite alternate}
-@keyframes nudge{from{transform:translateX(2px)}to{transform:translateX(-3px)}}
-.tip b{display:block;font-size:20px;font-weight:900;line-height:1.35}
-.tip small{display:block;font-size:15px;line-height:1.5;color:var(--soft);margin-top:2px}
-#go1{background:var(--hot);color:var(--black);margin-top:6px}#go2{background:var(--card)}
-#shut{position:absolute;top:16px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font:700 22px/1 sans-serif;cursor:pointer}
-@media(min-width:600px){#gate{margin:auto;border-radius:24px}}
-</style>
-<dialog id="gate" aria-labelledby="gateT"><div>
-  <h2 id="gateT"></h2><p id="gateP"></p>
-  <div class="tip" id="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span><b id="tipT">登入完按「上一頁」回來</b><small id="tipP"></small></span></div>
-  <a class="btn" id="go1" target="_blank" rel="noopener"></a>
-  <a class="btn" id="go2" target="_blank" rel="noopener"></a>
-  <button id="shut" type="button" aria-label="關閉">×</button>
-</div></dialog>
-
 <script>
 {
 /* ====== 要改內容，只改這一段 ======
@@ -198,67 +166,13 @@ const SHOPS=[
 const book=s=>'https://one.onegame.tw/#/pages/shopDetails/index?id='+s.id;
 const $=id=>document.getElementById(id);
 const arrow='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>';
-$('shops').innerHTML=SHOPS.map(s=>`<a class="shop" data-id="${s.id}" ${s.open?`href="${book(s)}" target="_blank" rel="noopener"`:''}><img src="https://oss.mastergame.tw/uploads/${s.img}?x-oss-process=image/resize,l_760/quality,q_75" alt="${s.name}的包廂" width="760" height="570" onerror="this.style.visibility='hidden'"><div><h3>${s.name}</h3><span class="where">${s.area}</span><span class="now" id="now${s.id}"><span>${s.open?'看包廂・預約':'暫停營業'}</span>${s.open?arrow:''}</span></div></a>`).join('');
+$('shops').innerHTML=SHOPS.map(s=>`<a class="shop" data-id="${s.id}" ${s.open?`href="${book(s)}"`:''}><img src="https://oss.mastergame.tw/uploads/${s.img}?x-oss-process=image/resize,l_760/quality,q_75" alt="${s.name}的包廂" width="760" height="570" onerror="this.style.visibility='hidden'"><div><h3>${s.name}</h3><span class="where">${s.area}</span><span class="now" id="now${s.id}"><span>${s.open?'看包廂・預約':'暫停營業'}</span>${s.open?arrow:''}</span></div></a>`).join('');
 $('way').innerHTML=SHOPS.map(s=>`<li><div><h3>${s.name}</h3><p class="addr">${s.area}</p></div><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.map)}" target="_blank" rel="noopener" aria-label="${s.name}導航">導航</a><p style="grid-column:1/-1">${s.park}</p></li>`).join('');
 
-/* ONE GAME 登入成功後固定回它的首頁，不會回到店家。
-   所以第一次點店家時先問要不要登入，登入完回到這頁再進店。
-   ONE GAME 修好後，把 GATE 改成 false 就會恢復點了直接進店。 */
-const GATE=true, LOGIN='https://one.onegame.tw/#/pages/login/index';
-const mem={get(k){try{return localStorage.getItem(k)}catch(e){return this[k]||null}},set(k,v){this[k]=v;try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-/* 登入在同一個分頁開：ONE GAME 登入後跳首頁不會留瀏覽紀錄，按一次「上一頁」就回到這裡。
+/* 點店家直接進 ONE GAME 的店家頁，登入或註冊完會回到同一家店。
+   iPhone 有裝新版 App 時，這個網址會直接開 App，所以要保持一般連結，不要用程式攔截。
    預覽（被嵌在別的頁面裡）時只能開新分頁。 */
-const framed=window.top!==window, tab=framed?'_blank':'_self';
-const HINT=framed?'登入完回來這頁選店':'登入完按上一頁回來';
-const gate=$('gate');let cur=null;
-/* 登入前的大提示：ONE GAME 登入完停在它的首頁，要客人自己按上一頁回來 */
-const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), droid=/Android/.test(navigator.userAgent);
-$('tipT').textContent=framed?'登入完，回到這個分頁':'登入完按「上一頁」回來';
-$('tipP').textContent=(framed?'':ios?'按瀏覽器的 ‹，或從螢幕最左邊往右滑。':droid?'按手機的返回鍵。':'按瀏覽器的返回鍵。')+'新註冊的要多按一次。';
-function remind(){
-  cur=null;gate.dataset.back='';
-  $('gateT').textContent='登入前先看一下';
-  $('gateP').textContent='登入完會停在預約系統首頁，不會自動回來。';
-  $('tip').hidden=false;$('go2').hidden=true;
-  $('go1').textContent='知道了，去登入';$('go1').href=LOGIN;$('go1').target=tab;
-  if(!gate.open)gate.showModal();
-}
-function ask(s,back){
-  cur=s;$('tip').hidden=back;$('go2').hidden=false;
-  $('gateT').textContent=back?'登入好了嗎？':'要訂包廂，先登入會員';
-  $('gateP').textContent=back?`點下面就會進到${s.name}，直接選包廂。`:`登入完會停在預約系統首頁。回來這裡，再帶你進${s.name}。`;
-  $('go1').textContent=back?`進${s.name}`:'知道了，去登入';
-  $('go1').href=back?book(s):LOGIN;$('go1').target=back?'_blank':tab;
-  $('go2').textContent=back?'還沒，再去登入':'登入過了，直接進店';
-  $('go2').href=back?LOGIN:book(s);$('go2').target=back?tab:'_blank';
-  gate.dataset.back=back?1:'';
-  if(!gate.open)gate.showModal();
-}
-const entered=()=>{mem.set('one_ok','1');mem.set('one_wait',null);setTimeout(()=>{gate.close();sign()},300)};
-const toLogin=()=>{if(cur)mem.set('one_wait',String(cur.id));else entered()};
-$('go1').addEventListener('click',()=>gate.dataset.back?entered():toLogin());
-$('go2').addEventListener('click',()=>gate.dataset.back?toLogin():entered());
-$('shut').addEventListener('click',()=>{mem.set('one_wait',null);gate.close()});
-gate.addEventListener('click',e=>{if(e.target===gate)gate.close()});
-$('shops').addEventListener('click',e=>{
-  const a=e.target.closest('a[href]');
-  if(!a||!GATE||mem.get('one_ok'))return;
-  e.preventDefault();ask(SHOPS.find(s=>s.id==a.dataset.id),false);
-});
-/* 主頁登入區：登入是在 ONE GAME 完成，這裡只記得「按過登入」，不經手帳號密碼 */
-function sign(){
-  const ok=mem.get('one_ok');
-  $('sign').classList.toggle('done',!!ok);
-  $('signT').textContent=ok?'登入好了就選店':'先登入會員';
-  $('signP').textContent=ok?'沒登入成功可以再試':HINT;
-  $('signB').target=tab;$('signB').textContent=ok?'重新登入':'登入／註冊';
-}
-$('signB').addEventListener('click',e=>{e.preventDefault();remind()});
-sign();
-function welcome(){sign();const w=mem.get('one_wait'),s=w&&SHOPS.find(x=>String(x.id)===w&&x.open);if(GATE&&s)ask(s,true);else if(gate.open&&mem.get('one_ok'))gate.close()}
-welcome();
-addEventListener('pageshow',e=>{if(e.persisted)welcome()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)welcome()});
+if(window.top!==window)document.querySelectorAll('.shop').forEach(a=>a.target='_blank');
 
 const ua=navigator.userAgent;
 if(/iPhone|iPad|iPod/.test(ua))$('ios').classList.add('mine');
@@ -270,19 +184,19 @@ $('pass').addEventListener('click',async()=>{
   setTimeout(()=>$('copied').textContent='複製',2500);
 });
 
-/* 包廂現況：讀 ONE GAME 預約頁同一份資料。讀不到就維持「看包廂・預約」。 */
+/* 可訂間數：算法跟 ONE GAME 店家頁的「目前可訂」一致（沒在使用，且一小時內沒有預約）。讀不到就維持「看包廂・預約」。 */
 async function live(){
   let ok=0;
   await Promise.all(SHOPS.filter(s=>s.open).map(async s=>{
     try{
       const r=await fetch('https://www.onegame.tw/api/index/getRoom?store_id='+s.id,{credentials:'omit'});
       const rooms=(await r.json()).data.room;
-      const n=rooms.filter(x=>x.room_status===0).length, el=$('now'+s.id);
-      el.firstElementChild.textContent=n?`現在空 ${n} 間`:'看可預約時段';
+      const t=Date.now()/1000, n=rooms.filter(x=>x.room_status!==1&&!(x.times||[]).some(b=>b.start<t+3600&&b.end>t)).length, el=$('now'+s.id);
+      el.firstElementChild.textContent=n?`可訂 ${n} 間`:'看可預約時段';
       el.classList.toggle('free',n>0); ok++;
     }catch(e){}
   }));
-  if(ok)$('note').textContent='空房數是目前的狀況，點店家看完整時段並預約';
+  if(ok)$('note').textContent='可訂數是目前的狀況，點店家看完整時段';
 }
 live();
 setInterval(()=>{if(!document.hidden)live()},60000);
