@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>麻將桌影片教學</title>
+<meta name="description" content="ONE桌遊麻將桌操作影片：開機、有花無花設定、混牌、洗牌感應不到。">
+<meta property="og:title" content="麻將桌影片教學">
+<meta property="og:description" content="選你遇到的狀況，點一下看影片。">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#14302b;--soft:#4b655f;--line:#d5e2de;--tint:#e6f2ee;--felt:#1f5f56;--link:#1f5f56;--warn:#fff0e8;--red:#b3331d}
+@media (prefers-color-scheme:dark){:root{--bg:#10201d;--ink:#eef6f3;--soft:#a9c2bb;--line:#2b433e;--tint:#1b3530;--link:#8fd6c5;--warn:#3a2318;--red:#ff9e85}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+header{background:var(--felt);color:#fff}
+.in{max-width:760px;margin:auto;padding-inline:20px}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:center;gap:12px;padding-block:28px}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.15;margin:0 0 10px;font-weight:800;text-wrap:balance}
+header p{margin:0;color:#dcefe9}
+header svg{width:100%;height:auto;display:block}
+main{padding-block:8px 36px}
+h2{font-size:23px;line-height:1.3;margin:32px 0 4px}
+.hint{margin:0 0 10px;color:var(--soft)}
+ul{list-style:none;margin:0;padding:0}
+.v a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.v b{display:block;font-size:19px;line-height:1.4}
+.v small{display:block;font-size:15px;color:var(--soft)}
+.play{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--tint);color:var(--link);font-size:15px;font-weight:700;white-space:nowrap}
+.play::before{content:"";border:6px solid transparent;border-left:10px solid;border-right:0}
+.v a:hover .play{background:var(--felt);color:#fff}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.v li:target{background:var(--tint);box-shadow:0 0 0 10px var(--tint)}
+figure{margin:12px 0 4px;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:16px;align-items:center;background:var(--tint);border-radius:14px;padding:14px}
+figure img{width:100%;max-width:300px;height:auto;display:block;border-radius:8px}
+figcaption b{display:block;font-size:19px}
+.stop{background:var(--warn);border-radius:14px;padding:20px;margin-top:36px}
+.stop h2{margin:0 0 6px;color:var(--red)}
+.stop p{margin:0 0 8px}
+.stop ul{list-style:disc;padding-left:22px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border-radius:12px;background:#1f5f56;color:#fff;font-size:18px;font-weight:700;text-decoration:none}
+.cta:hover{background:#174a43}
+.stop .tip{margin:10px 0 0;font-size:15px}
+.ask p{margin:4px 0 0}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div><h1>麻將桌<br>影片教學</h1><p>選你遇到的狀況，點一下看影片。</p></div>
+<svg viewBox="0 0 240 240" role="img" aria-label="麻將桌中央圓盤與四排麻將牌">
+<g id="walls"></g>
+<ellipse cx="124" cy="128" rx="60" ry="60" fill="#123f39"/>
+<circle cx="120" cy="120" r="60" fill="#b9d6d0"/><circle cx="120" cy="120" r="54" fill="#8fb8b0"/>
+<g fill="#16332f"><circle cx="120" cy="80" r="8"/><circle cx="120" cy="160" r="8"/><circle cx="80" cy="120" r="8"/><circle cx="160" cy="120" r="8"/></g>
+<g fill="#f2703d"><rect x="84" y="84" width="15" height="15" rx="3"/><rect x="141" y="141" width="15" height="15" rx="3"/></g>
+<circle cx="148" cy="92" r="7" fill="#d93a54"/>
+<circle cx="120" cy="120" r="20" fill="#e9f4f1"/>
+<g fill="#fff" stroke="#6e8f88"><rect x="107" y="112" width="13" height="13" rx="3"/><rect x="121" y="117" width="13" height="13" rx="3"/></g>
+<g fill="#d93a54"><circle cx="113.500" cy="118.500" r="2.500"/></g><g fill="#16332f"><circle cx="125" cy="121" r="1.500"/><circle cx="130" cy="126" r="1.500"/></g>
+</svg>
+</div></header>
+<main class="in">
+<section><h2>麻將桌怪怪的</h2><p class="hint">先看是哪一種狀況，再照影片操作。</p>
+<ul class="v">
+<li id="shuffle"><a href="https://www.youtube.com/shorts/wGAhj8Ogyvg" target="_blank" rel="noopener noreferrer"><span><b>洗牌感應不到</b><small>一直洗牌、洗不到牌，26 秒</small></span><span class="play">看影片</span></a></li>
+<li id="mixed"><a href="https://www.youtube.com/watch?v=2WPC0EsTnOs" target="_blank" rel="noopener noreferrer"><span><b>兩副牌混在一起</b><small>不同顏色的牌混到了，1 分 19 秒</small></span><span class="play">看影片</span></a></li>
+<li id="second"><a href="https://www.youtube.com/watch?v=4glvvPAEO-A" target="_blank" rel="noopener noreferrer"><span><b>第二副牌不小心升起來</b><small>桌上同時出現兩副牌，52 秒</small></span><span class="play">看影片</span></a></li>
+</ul></section>
+<section><h2>開機與設定</h2>
+<figure id="plug"><img src="plug.jpg" width="700" height="1038" alt="麻將桌桌腳的插頭，紅圈標出要重插的位置"><figcaption><b>突然沒電？</b>先把桌腳的插頭拔掉再插緊，大多就會好。</figcaption></figure>
+<ul class="v">
+<li id="power"><a href="https://youtube.com/shorts/kVnEX07YqhM" target="_blank" rel="noopener noreferrer"><span><b>麻將桌怎麼開機</b><small>桌子沒有亮、沒有反應，45 秒</small></span><span class="play">看影片</span></a></li>
+<li id="flower"><a href="https://youtube.com/shorts/7HNx9FRiwdA" target="_blank" rel="noopener noreferrer"><span><b>設定成有花</b><small>等洗牌停止後再設定，1 分 33 秒</small></span><span class="play">看影片</span></a></li>
+<li id="no-flower"><a href="https://youtube.com/shorts/5HyQ7JG4jZA" target="_blank" rel="noopener noreferrer"><span><b>設定成無花</b><small>等洗牌停止後再設定，1 分 47 秒</small></span><span class="play">看影片</span></a></li>
+</ul></section>
+<section class="stop" id="stop"><h2>這些情況請直接找客服</h2>
+<p>請先停止使用，不要掀開桌面或拆中間的圓盤。</p>
+<ul><li>卡牌：牌卡在出牌口，升不上來</li><li>骰子不會動</li><li>有東西掉進機器，或有奇怪的聲音</li></ul>
+<a class="cta" id="line" href="https://lin.ee/xjGrZau" target="_blank" rel="noopener noreferrer">私訊 LINE 客服</a>
+<p class="tip">請一起寫上分店、包廂名稱和遇到的狀況。</p></section>
+<section class="ask" id="contact"><h2>看完還是不行？</h2><p>回到 LINE 傳訊息給我們，附上<strong>分店、包廂名稱、遇到的狀況</strong>，再拍一張照片或短片，我們會更快幫你處理。</p></section>
+</main>
+<script>
+{
+const c=['#c9a4e0','#eadcf3'];let s='';
+for(let i=0;i<9;i++){const p=36+i*17.5;
+s+=[[p,10,16,22],[p+8,208,16,22],[10,p+8,22,16],[208,p,22,16]].map(([x,y,w,h])=>`<rect x="${x+2}" y="${y+3}" width="${w}" height="${h}" rx="3" fill="#123f39"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c[0]}"/><rect x="${x+2}" y="${y+2}" width="${w-4}" height="4" rx="2" fill="${c[1]}"/>`).join('')}
+document.getElementById('walls').innerHTML=s;
+}
+</script>
+</body>
+</html>
